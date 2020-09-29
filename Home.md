@@ -2,13 +2,15 @@
 
 SENinja is a plugin for the disassembler [BinaryNinja](https://binary.ninja/). The plugin implements a [symbolic executor](https://arxiv.org/pdf/1610.00502.pdf) for the LLIL language of BinaryNinja, heavily inspired by [angr](https://github.com/angr/angr) and [Ponce](https://github.com/illera88/Ponce).
 
+It currently supports x86, x86_64 and ARMv7, but can be extend easily with new architecture (see [Extend](Extend)), as long as Binary Ninja supports it.
+
 ### How to install
 TODO
 
 ### How to use
 To use the plugin, open a binary for a supported architecture (currently x86, x86_64 and ARMv7), select an instruction, open the the right click menu and select **Start Symbolic Execution**. The command will create and initialize the first _state_, i.e., the object that stores the memory, the register values and the constraints during the execution. The instruction at which the state is going to execute is highlighted in green.
 
-In this page we will use the embedded python console to interact with the plugin. See [Widgets](todo) to have a look at our UI widgets that simplifies common operations.
+In this page we will use the embedded python console to interact with the plugin. See [Widgets](Widgets) to have a look at our UI widgets that simplifies common operations.
 
 ##### The state
 The initial state will be initialized using the memory layout of the binary and using the _Value Set Analysis_ performed by binary ninja. All the memory locations and registers whose value is unknown will be initilized with symbols (this behavior can be changed in the settings).
@@ -39,6 +41,7 @@ Note that all these commands can _generate new states_. These new states are hig
 ##### The solver
 We executed instructions on the state, now what? We can use the solver to _solve_ the formulas that we built during the excution! Every state has a _solver_ that owns the path constraint of the state, i.e., its condition of validity. To interact with the solver, we can use the embedded python console:
 ``` python
+s = seninja.get_current_state()
 # evaluate the value of register rax, and get bytes
 s.solver.evaluate(s.regs.rax).as_bytes()
 # evaluate the value of register rbx, with the additional constraint that rax==42
@@ -51,10 +54,16 @@ s.solver.add_constraint(s.mem.load(0x1000, 1) == ord('a'))
 ```
 
 ##### External functions and system calls
-todo
+Dynamically linked functions and system calls are handled using models (just like angr). The models simulates the behavior of the function (or syscall), modifying accordingly the current state. Currently, the plugin supports some models, but new models can be added easily (see [Extend](Extend)).
 
 ##### Hooks
-todo
+To overcome the lack of a model, or to perform a specific operation when the execution reaches an address, the user can define custom hooks:
+``` python
+def hook(state, bv):
+	state.regs.rax = seninja.BVV(0, 64)
+
+seninja.register_hook(0x401300, hook)
+```
 
 ##### Files
 todo
