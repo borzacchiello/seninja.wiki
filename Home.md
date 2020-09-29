@@ -6,11 +6,11 @@ SENinja is a plugin for the disassembler [BinaryNinja](https://binary.ninja/). T
 TODO
 
 ### How to use
-To use the plugin, open a binary for a supported architecture (currently x86, x86_64 and ARMv7), select an instruction, open the the right click menu and select *Start Symbolic Execution*. The command will create and initialize the first _state_, i.e., the object that stores the memory, the register values and the constraints during the execution. The instruction at which the state is going to execute is highlighted in green.
+To use the plugin, open a binary for a supported architecture (currently x86, x86_64 and ARMv7), select an instruction, open the the right click menu and select **Start Symbolic Execution**. The command will create and initialize the first _state_, i.e., the object that stores the memory, the register values and the constraints during the execution. The instruction at which the state is going to execute is highlighted in green.
 
-The initial state will be initialized using the memory layout of the binary and using the __Value Set Analysis__ performed by binary ninja. All the memory locations and registers whose value is unknown will be initilized with symbols (this behavior can be changed in the settings).
+The initial state will be initialized using the memory layout of the binary and using the _Value Set Analysis_ performed by binary ninja. All the memory locations and registers whose value is unknown will be initilized with symbols (this behavior can be changed in the settings).
 
-You can use the embedded python console to interact with the *state*:
+You can use the embedded python console to interact with the **state**:
 ``` python
 import seninja
 s = seninja.get_current_state()
@@ -25,9 +25,9 @@ s.mem.store(0x1000, rax_value)           # store at address 0x1000 the bitvector
 
 Now we are able to interact with the state, but we are not executing any instruction. In SENinja there is always *one* active state that is executing. There are a few ways to execute instructions, all of them are accessible through the right click menu:
 
-- *Step*: it is the most basic command, which processes one instruction.
-- *Continue until branch*: it will execute instructions until a __symbolic branch__ is reached, i.e., until a new state is generated.
-- *Continue until address*: instructions will be executed until the currently selected address is reached. At branches, if a new state is generated, only one state is selected as the current state. So, beware because this command could not terminate if the address is never reached or if the current state remain *stuck* in a loop. This command should be used if we want to reach an address and we are sure that it will be reached (e.g., a long basic block).
-- *Run (DFS or BFS)*: to use this command, an address must be selected as the target of the search (using the right click menu). It will execute instructions using a DFS or BFS algorithm to find the searched address. The DFS algorithm is more efficient, but can remain stuck in loops.
+- **Step**: it is the most basic command, which processes one instruction.
+- **Continue until branch**: it will execute instructions until a _symbolic branch_ is reached, i.e., until a new state is generated.
+- **Continue until address**: instructions will be executed until the currently selected address is reached. At branches, if a new state is generated, only one state is selected as the current state. So, beware because this command could not terminate if the address is never reached or if the current state remain *stuck* in a loop. This command should be used if we want to reach an address and we are sure that it will be reached (e.g., a long basic block).
+- **Run (DFS or BFS)**: to use this command, an address must be selected as the target of the search (using the right click menu). It will execute instructions using a DFS or BFS algorithm to find the searched address. The DFS algorithm is more efficient, but can remain stuck in loops.
 
-Note that all these commands can generate new states. These new states are highlighted in red in the CFG, and the current state can be changed with a queued state using the right click menu (__change current state__).
+Note that all these commands can generate new states. These new states are highlighted in red in the CFG, and the current state can be changed with a queued state using the right click menu (_change current state_).
