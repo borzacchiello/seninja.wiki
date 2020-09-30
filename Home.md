@@ -2,7 +2,7 @@
 
 SENinja is a plugin for the disassembler [BinaryNinja](https://binary.ninja/). The plugin implements a [symbolic executor](https://arxiv.org/pdf/1610.00502.pdf) for the LLIL language of BinaryNinja, heavily inspired by [angr](https://github.com/angr/angr) and [Ponce](https://github.com/illera88/Ponce).
 
-It currently supports x86, x86_64 and ARMv7, but can be extend easily with new architecture (see [Extend](Extend)), as long as Binary Ninja supports it.
+It currently supports x86, x86_64 and ARMv7, but can be extended easily with new architecture (see [Extend](Extend)), as long as Binary Ninja supports it.
 
 ### How to install
 TODO
