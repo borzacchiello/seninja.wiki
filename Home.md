@@ -61,11 +61,13 @@ Dynamically linked functions and system calls are handled using models (just lik
 ##### Hooks
 To overcome the lack of a model, or to perform a specific operation when the execution reaches an address, the user can define custom hooks:
 ``` python
-def hook(state, bv):
+def hook(state):
 	state.regs.rax = seninja.BVV(0, 64)
+	return state, [], [] # new_state, new_deferred, new_errored
 
 seninja.register_hook(0x401300, hook)
 ```
+this code will call the function `hook` when the execution reaches the address `0x401300`. The `hook` function just set the value of the register `rax` to zero.
 
 ##### Files
 todo
