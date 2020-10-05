@@ -5,7 +5,8 @@ SENinja is a plugin for the disassembler [BinaryNinja](https://binary.ninja/). T
 It currently supports x86, x86_64 and ARMv7, but can be extended easily with new architectures (see [Extend](Extend)).
 
 ### How to install
-TODO
+Install z3 using pip: `pip3 install z3-solver`.
+Clone the repository in the plugin folder of binary ninja.
 
 ### How to use
 To use the plugin, open a binary for a supported architecture (currently x86, x86_64 and ARMv7), select an instruction, open the the right click menu and select **Start Symbolic Execution**. The command will create and initialize the first _state_, i.e., the object that stores the memory, the register values and the constraints during the execution. The instruction at which the state is going to execute is highlighted in green.
