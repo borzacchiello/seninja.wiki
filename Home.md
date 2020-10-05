@@ -6,6 +6,7 @@ It currently supports x86, x86_64 and ARMv7, but can be extended easily with new
 
 ### How to install
 Install z3 using pip: `pip3 install z3-solver`.
+
 Clone the repository in the plugin folder of binary ninja.
 
 ### How to use
