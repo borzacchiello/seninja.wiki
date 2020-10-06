@@ -1,7 +1,7 @@
 ### Add a new model
 Models are necessary to handle external functions and system calls. Models are written in Python, the template of a model is the following:
 ``` python
-def model(state: seninja.State, bv: binaryninja.BinaryView):
+def sample_model(state: seninja.State, bv: binaryninja.BinaryView):
     # [...]
     return BVV(0, 64)
 ```
