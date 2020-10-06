@@ -9,6 +9,6 @@ a model receives in input the current state and the BinaryView of the current bi
 
 To get the function parameters, use the function `get_arg_k` so that the model works on different architectures.
 
-To add a model to SENinja, simply write the handler, add it under the `models` folder, and update the dictionary in `models/function_models.py`.
+To add a model to SENinja, simply write the handler, add it in the `models` folder, and update the dictionary in `models/function_models.py`.
 
 ### Add a new architecture
