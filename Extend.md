@@ -12,3 +12,4 @@ To get the function parameters, use the function `get_arg_k` so that the model w
 To add a model to SENinja, simply write the handler, add it in the `models` folder, and update the dictionary in `models/function_models.py`.
 
 ### Add a new architecture
+todo
