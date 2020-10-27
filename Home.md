@@ -19,7 +19,7 @@ The initial state will be initialized using the memory layout of the binary and 
 
 You can use the embedded python console to interact with the **state**:
 ``` python
-import seninja
+import borzacchiello_seninja as seninja
 s = seninja.get_current_state()
 rax_value = s.regs.rax                   # get value of rax
 s.regs.rax = seninja.BVS("symb", 64)     # set the value of rax to the symbol "symb"
