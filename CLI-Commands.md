@@ -7,7 +7,7 @@ Many functionalities of SENinja can be accessed through the embedded python cons
 In this section, we will see how to create and manipulate concrete **bitvectors** and symbolic expressions.
 The code that implements expressions lives the `/expr` subfolder and is highly inspired by [claripy](https://github.com/angr/claripy).
 
-``` [python]
+```python
 import seninja # If you installed the plugin within the BinaryNinja interface, 
                # use `import borzacchiello_seninja as seninja`
 
