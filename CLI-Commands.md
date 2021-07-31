@@ -31,7 +31,7 @@ print(symbolic_bv + concrete_bv) # <BVExpr64 SignExt(32, (symb + 10)*42) + 76339
 ## Interacting with the state
 
 The current active state is accessible through the python console using:
-```
+```python
 import seninja
 s = seninja.get_current_state()
 ```
