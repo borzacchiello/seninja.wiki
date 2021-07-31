@@ -24,7 +24,8 @@ symbolic_bv  = seninja.BVS("symb", 32)  # name, size
 symbolic_bv += 10
 symbolic_bv *= 42
 symbolic_bv  = symbolic_bv.SignExt(32)
-print(symbolic_bv) # <BVExpr64 SignExt(32, (symb + 10)*42)>
+print(symbolic_bv)               # <BVExpr64 SignExt(32, (symb + 10)*42)>
+print(symbolic_bv + concrete_bv) # <BVExpr64 SignExt(32, (symb + 10)*42) + 763392414>
 ```
 
 ## Interacting with the state
