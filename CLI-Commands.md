@@ -8,7 +8,7 @@ In this section, we will see how to create and manipulate concrete **bitvectors*
 The code that implements expressions lives the `/expr` subfolder and is highly inspired by [claripy](https://github.com/angr/claripy).
 
 ```python
-import seninja # If you installed the plugin within the BinaryNinja interface, 
+import seninja # If you installed the plugin using the plugin manager,
                # use `import borzacchiello_seninja as seninja`
 
 concrete_bv  = seninja.BVV(0xdeadbeef, 32)  # value, size
