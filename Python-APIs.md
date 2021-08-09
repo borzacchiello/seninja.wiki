@@ -24,6 +24,18 @@ s = seninja.continue_until_address(0x400700)  # Run the exploration until the ad
 seninja.reset_se()                            # Reset the exploration
 ```
 
+## Registering Hooks
+To overcome the lack of a model, or to perform a specific operation when the execution reaches an address, the user can define custom hooks:
+
+```python
+def hook(state):
+	state.regs.rax = seninja.BVV(0, 64)
+	return state, [], [] # new_state, new_deferred, new_errored
+
+seninja.register_hook(0x401300, hook)
+```
+this code will call the function hook when the execution reaches the address 0x401300. The hook function just sets the value of the register rax to zero.
+
 ## Creating expressions
 
 In this section, we will see how to create and manipulate concrete **bitvectors** and symbolic expressions.
