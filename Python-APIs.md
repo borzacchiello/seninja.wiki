@@ -98,12 +98,24 @@ s.mem.store(s.regs.rdi, seninja.str_to_bv("ciao", True)) # Store the string "cia
 
 ### Files
 
-[...]
+`state.os` holds information about the operating system, for example files.
+
+```python
+import seninja
+
+s = seninja.get_current_state()
+
+fd = s.os.open("/home/luca/a.txt", "rw-")  # open the file "/home/luca/a.txt" with permissions "rw-".
+                                           # It will be filled with symbols
+s.os.write(fd, s.os.write(fd, seninja.str_to_bv_list("ciao"))) # Write the string "ciao" in the file
+s.os.seek(fd, 0)        # Seek to the first byte
+print(s.os.read(fd, 5)) # [<BVV8 0x63>, <BVV8 0x69>, <BVV8 0x61>, <BVV8 0x6f>, <BVS8 unconstrained_/home/luca/a.txt_4>]
+
+s.os.write(s.os.stdin_fd,   # write "\x00\x01\x02" to stdin
+    [seninja.BVV(0, 8), seninja.BVV(1, 8), seninja.BVV(2, 8)])
+s.os.seek(s.os.stdin_fd, 0) # seek stdin to zero
+```
 
 ### Solver
-
-[...]
-
-## Step functions APIs
 
 [...]
