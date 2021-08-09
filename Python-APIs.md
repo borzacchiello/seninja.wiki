@@ -5,7 +5,7 @@ It is also possible to write a `.py` script that uses the SENinja APIs and that 
 
 This page provides some example of interaction with the SENinja APIs.
 
-## Run the symbolic exploration using the UI
+## Run the symbolic exploration without the UI
 
 In this section we will see how to start the SENinja exploration without using the UI:
 
