@@ -24,15 +24,20 @@ s = seninja.continue_until_address(0x400700)  # Run the exploration until the ad
 seninja.reset_se()                            # Reset the exploration
 ```
 
-## Registering Hooks
-To overcome the lack of a model, or to perform a specific operation when the execution reaches an address, the user can define custom hooks:
+## Registering Hooks and Loggers
+The user can define custom hooks/loggers that will be executed when a state reaches an address.
+The difference between a logger and a hook is that the logger does not modify the state and executes the instruction, while the hook modifies the state and **skip** the instruction.
 
 ```python
 def hook(state):
 	state.regs.rax = seninja.BVV(0, 64)
 	return state, [], [] # new_state, new_deferred, new_errored
 
+def logger(state):
+    print("State @ %#x [rax = %s]" % (state.ip, state.regs.rax))
+
 seninja.register_hook(0x401300, hook)
+seninja.register_logger(0x401304, logger)
 ```
 this code will call the function hook when the execution reaches the address 0x401300. The hook function just sets the value of the register rax to zero.
 
