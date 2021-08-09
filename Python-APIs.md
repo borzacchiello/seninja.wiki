@@ -64,11 +64,15 @@ The [state](https://github.com/borzacchiello/seninja/blob/master/sym_state.py) o
 
 `state.regs` holds the register values of the current architecture. Assuming an `x86_64` arch:
 
-```
+```python
 import seninja
 s = seninja.get_current_state()
 
-print(s.regs.rax)  # 
+print(s.regs.rax)                  # Prints the value of `rax` in the current state. For example `<BVS64 rax_init>`
+s.regs.rax  = seninja.BVV(0, 64)   # Sets the value of `rax` to the value `0`
+s.regs.rbx  = seninja.BVS("b", 64) # Sets the value of `rbx` to the symbol "b"
+s.regs.rbx += s.regs.rax
+print(s.regs.rbx)                  # Prints "b"
 ```
 
 ### Memory
