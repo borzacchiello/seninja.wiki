@@ -18,7 +18,7 @@ seninja.setup_argv(                           # Setup ARGV for the current funct
     seninja.str_to_bv(str(16), terminator=True))
 
 t, f = seninja.continue_until_branch()        # Run the exploration until a branch, and returns the **true** (t) and **false** (f) states.
-seninja.change_current_state(f.addr)          # Change the current state with the state `f`
+seninja.change_current_state(f.get_ip())      # Change the current state with the state `f`
 s = seninja.continue_until_address(0x400700)  # Run the exploration until the address 0x400700 for the current state.
 
 seninja.reset_se()                            # Reset the exploration
@@ -34,7 +34,7 @@ def hook(state):
 	return state, [], [] # new_state, new_deferred, new_errored
 
 def logger(state):
-    print("State @ %#x [rax = %s]" % (state.ip, state.regs.rax))
+    print("State @ %#x [rax = %s]" % (state.get_ip(), state.regs.rax))
 
 seninja.register_hook(0x401300, hook)
 seninja.register_logger(0x401304, logger)
