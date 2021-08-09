@@ -131,8 +131,12 @@ print(s.solver.assertions)  # Print the path constraint of the state. Ex:
                             #   ]
 print(s.regs.rdi)                           # <BVExpr64 Concat(0, d, c, b, a)>
 print(s.regs.di)                            # <BVExpr16 Concat(b, a)>
-print(s.solver.evaluate(s.regs.di)          # <BVV16 0x0000>
+print(s.solver.evaluate(s.regs.di))         # <BVV16 0x0000>
 print(s.solver.evaluate_upto(s.regs.di, 4)) # [<BVV16 0x0007>, <BVV16 0x0005>, <BVV16 0x0001>, <BVV16 0x0009>]
+print(s.solver.min(s.regs.di))              # 0
+print(s.solver.max(s.regs.di))              # 14
+print(s.solver.satisfiable(extra_constraints=[s.regs.di == 15])) # False
+print(s.solver.satisfiable(extra_constraints=[s.regs.di == 14])) # True
 ```
 
 #### Arch
