@@ -1,7 +1,7 @@
 # APIs
 
 Many functionalities of SENinja can be accessed through the embedded python console of BinaryNinja.
-It is also possible to write a `.py` script that uses the SENinja APIs that can be executed using the embedded python console using [this](https://github.com/borzacchiello/BNLocalScriptLoader) plugin.
+It is also possible to write a `.py` script that uses the SENinja APIs and that can be executed using the embedded python console using [this](https://github.com/borzacchiello/BNLocalScriptLoader) plugin.
 
 This page provides some example of interaction with the SENinja APIs.
 
