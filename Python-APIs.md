@@ -73,6 +73,7 @@ s.regs.rax  = seninja.BVV(0, 64)   # Sets the value of `rax` to the value `0`
 s.regs.rbx  = seninja.BVS("b", 64) # Sets the value of `rbx` to the symbol "b"
 s.regs.rbx += s.regs.rax
 print(s.regs.rbx * 2)              # <BVExpr64 b*2>
+print(s.regs.ebx)                  # <BVExpr32 Extract(31, 0, b)>
 ```
 
 ### Memory
