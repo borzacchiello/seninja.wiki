@@ -118,4 +118,15 @@ s.os.seek(s.os.stdin_fd, 0) # seek stdin to zero
 
 ### Solver
 
-[...]
+`state.solver` holds the solver of the state. The solver can be used to solve queries using the **path constraint** of the state.
+
+```python
+import seninja
+
+s = seninja.get_current_state()
+print(s.solver.assertions)  # Print the path constraint of the state. Ex: 
+                            #   [
+                            #      <BoolExpr fsbase_init == 6104>,
+                            #      <BoolExpr And(Extract(7, 4, a) == 0, b == 0, c == 0, d == 0, ULE(Extract(3, 0, a), 14))>
+                            #   ]
+```
