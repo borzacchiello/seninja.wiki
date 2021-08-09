@@ -78,7 +78,23 @@ print(s.regs.ebx)                  # <BVExpr32 Extract(31, 0, b)>
 
 ### Memory
 
-[...]
+`state.mem` holds the memory of the state. Assuming an `x86_64` arch:
+
+```python
+import seninja
+s = seninja.get_current_state()
+
+buf = s.mem.allocate(100)                           # Allocate 100 bytes in the current state
+s.mem.store(buf, seninja.BVV(10, 32), 'little')     # Store 10 at address `buf` in little endian
+s.mem.store(buf+4, seninja.str_to_bv("ciao"))       # Store the string "ciao" at address buf+4
+s.mem.store(buf+8, seninja.str_to_bv("ciao", True)) # Store the zero-terminated string "ciao\x00" at address buf+8
+
+print(s.mem.load(buf, 4))           # <BVV32 0x0a000000> (big endian by default)
+print(s.mem.load(buf, 4, 'little')) # <BVV32 0x0000000a>
+print(s.mem.load(buf, 13))          # <BVV104 0x0a0000006369616f6369616f00>
+
+s.mem.store(s.regs.rdi, seninja.str_to_bv("ciao", True)) # Store the string "ciao\x00" at the address stored in rdi
+```
 
 ### Files
 
