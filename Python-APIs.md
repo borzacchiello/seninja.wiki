@@ -5,6 +5,25 @@ It is also possible to write a `.py` script that uses the SENinja APIs that can 
 
 This page provides some example of interaction with the SENinja APIs.
 
+## Run the symbolic exploration using the UI
+
+In this section we will see how to start the SENinja exploration without using the UI:
+
+```python
+import seninja
+
+seninja.start_se(bv, 0x4006c0)                # Start the symbolic exploration at address 0x4006c0
+
+seninja.setup_argv(                           # Setup ARGV for the current function (0x4006c0 is the address of the main function)
+    seninja.str_to_bv(str(16), terminator=True))
+
+t, f = seninja.continue_until_branch()        # Run the exploration until a branch, and returns the **true** (t) and **false** (f) states.
+seninja.change_current_state(f.addr)          # Change the current state with the state `f`
+s = seninja.continue_until_address(0x400700)  # Run the exploration until the address 0x400700 for the current state.
+
+seninja.reset_se()  # Reset the exploration
+```
+
 ## Creating expressions
 
 In this section, we will see how to create and manipulate concrete **bitvectors** and symbolic expressions.
@@ -38,11 +57,25 @@ The current active state is accessible through the python console using:
 import seninja
 s = seninja.get_current_state()
 ```
+
+The [state](https://github.com/borzacchiello/seninja/blob/master/sym_state.py) object is an abstraction of the machine and holds the information about memory, registers, files, etc. It also holds the constraints accumulated during the execution.
+
 ### Registers
+
+`state.regs` holds the register values of the current architecture. Assuming an `x86_64` arch:
+
+```
+import seninja
+s = seninja.get_current_state()
+
+print(s.regs.rax)  # 
+```
+
+### Memory
 
 [...]
 
-### Memory
+### Files
 
 [...]
 
@@ -50,3 +83,6 @@ s = seninja.get_current_state()
 
 [...]
 
+## Step functions APIs
+
+[...]
