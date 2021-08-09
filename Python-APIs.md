@@ -21,7 +21,7 @@ t, f = seninja.continue_until_branch()        # Run the exploration until a bran
 seninja.change_current_state(f.addr)          # Change the current state with the state `f`
 s = seninja.continue_until_address(0x400700)  # Run the exploration until the address 0x400700 for the current state.
 
-seninja.reset_se()  # Reset the exploration
+seninja.reset_se()                            # Reset the exploration
 ```
 
 ## Creating expressions
