@@ -139,5 +139,12 @@ print(s.solver.satisfiable(extra_constraints=[s.regs.di == 15])) # False
 print(s.solver.satisfiable(extra_constraints=[s.regs.di == 14])) # True
 ```
 
-#### Arch
-[...]
+### Arch
+`state.arch` holds the info about the arch of the state. Assuming an x86_64 arch:
+
+```python
+print(s.arch.bits())                  # 64
+print(s.arch.endness())               # little
+print(s.arch.get_stack_pointer_reg()) # rsp
+print(s.arch.reg_names())             # ['rip', 'rsp', 'rbp', 'rax', 'rbx', 'rcx', 'rdx', 'rsi', 'rdi', ...]
+```
