@@ -129,4 +129,11 @@ print(s.solver.assertions)  # Print the path constraint of the state. Ex:
                             #      <BoolExpr fsbase_init == 6104>,
                             #      <BoolExpr And(Extract(7, 4, a) == 0, b == 0, c == 0, d == 0, ULE(Extract(3, 0, a), 14))>
                             #   ]
+print(s.regs.rdi)                           # <BVExpr64 Concat(0, d, c, b, a)>
+print(s.regs.di)                            # <BVExpr16 Concat(b, a)>
+print(s.solver.evaluate(s.regs.di)          # <BVV16 0x0000>
+print(s.solver.evaluate_upto(s.regs.di, 4)) # [<BVV16 0x0007>, <BVV16 0x0005>, <BVV16 0x0001>, <BVV16 0x0009>]
 ```
+
+#### Arch
+[...]
