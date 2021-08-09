@@ -1,4 +1,4 @@
-# CLI Commands
+# APIs
 
 Many functionalities of SENinja can be accessed through the embedded python console of BinaryNinja. This page provides some example of interaction with the SENinja APIs.
 
