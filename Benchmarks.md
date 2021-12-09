@@ -23,3 +23,10 @@ To analyze the benchmark in SENinja using the GUI, you can:
 ```
 
 Alternatively, in the benchmark repository, there is a [script](https://github.com/borzacchiello/crc32-sym/blob/master/bninja_scripts/harness.py) that automatize these steps (you can use this [plugin](https://github.com/borzacchiello/BNLocalScriptLoader) to load the script in the GUI).
+
+### Performance
+
+The benchmarks [repository](https://github.com/borzacchiello/crc32-sym) holds some scripts to run both KLEE and angr on the same benchmark (more info in the repository itself).
+The following chart summarizes the running time of SENinja with respect to both KLEE and angr. [...]
+
+![chart](https://raw.githubusercontent.com/wiki/borzacchiello/seninja/imgs/crc32-chart.png)
