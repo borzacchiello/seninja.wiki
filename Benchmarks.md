@@ -27,6 +27,5 @@ Alternatively, in the benchmark repository, there is a [script](https://github.c
 ### Performance
 
 The benchmarks [repository](https://github.com/borzacchiello/crc32-sym) holds some scripts to run both KLEE and angr on the same benchmark (more info in the repository itself).
-The following chart summarizes the running time of SENinja with respect to both KLEE and angr. [...]
-
+The following chart summarizes the running time of SENinja with respect to both KLEE and angr:
 ![chart](https://raw.githubusercontent.com/wiki/borzacchiello/seninja/imgs/crc32-chart.png)
